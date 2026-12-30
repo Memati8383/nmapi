@@ -237,42 +237,214 @@ Tasarım ilkeleri:
   tablosundan gelir.
 - Dışa aktarma, arayüz akışından bağımsız `ExportFormat::render` API'si sunar.
 
+### Diyagramlar
+
+#### Katmanlar
+
+```mermaid
+flowchart TB
+    subgraph UI["Arayüz — eframe / egui"]
+        direction LR
+        UI1["ui_top · ui_sidebar · ui_workspace<br/>ui_inspector · ui_modals · ui_history"]
+        UI2["ui_kit · theme (DesignTokens)"]
+    end
+    APP["app_state<br/>durum · filtre · komut dağıtımı"]
+    subgraph CORE["nmapi kütüphanesi"]
+        direction LR
+        C1["scanner"]
+        C2["probe · services · scripts"]
+        C3["synscan · npcap"]
+        C4["input · ports"]
+        C5["export · history · settings"]
+    end
+    subgraph OS["İşletim sistemi ve ağ"]
+        O1["TCP · UDP soketleri"]
+        O2["Npcap · wpcap.dll"]
+        O3["DNS · getnameinfo"]
+        O4["Disk: ayarlar · geçmiş · raporlar"]
+    end
+
+    UI --> APP
+    APP --> CORE
+    CORE --> OS
+```
+
+#### Tarama akışı
+
+```mermaid
+flowchart TD
+    A["ScanConfig"] --> B{"validate()"}
+    B -- "hata" --> X["ScanEvent::Failed"]
+    B --> C["resolve_targets()"]
+    C --> D{"en az bir hedef?"}
+    D -- "hayır" --> X
+    D --> E["ters DNS · 64'lük pencere"]
+    E --> F["host discovery · 64'lük pencere"]
+    F --> G{"host × port > MAX_JOBS?"}
+    G -- "evet" --> X
+    G -- "hayır" --> H{"SYN açık mı?"}
+    H -- "evet" --> I["SYN taraması · 1–16 blocking iş"]
+    H -- "hayır" --> J
+    I --> J["TCP + UDP prob havuzu<br/>JoinSet · eşzamanlılık N"]
+    J --> K["servis tespiti · betikler"]
+    K --> L["OS tahmini · 32'lik pencere"]
+    L --> M["ScanReport"]
+    M --> N["ScanEvent::Finished"]
+```
+
+#### Olay akışı
+
+```mermaid
+sequenceDiagram
+    participant UI as Arayüz (app_state)
+    participant E as Motor görevi (tokio)
+    participant CH as mpsc kanalı
+    participant N as Notifier
+
+    UI->>E: run_scan(config, tx, notify, cancel)
+    loop her aşama ve prob sonucu
+        E->>CH: Phase · Host · Open · Progress · Warning
+        E->>N: notify
+        N-->>UI: bağlamı uyandır
+        UI->>CH: try_recv() · olayı uygula
+    end
+    E->>CH: Finished { report }
+    UI->>UI: tabloyu doldur · raporu geçmişe yaz
+
+    Note over UI,E: İptal: cancel = AtomicBool · yeni prob doğurulmaz, kuyruktakiler abort edilir
+    Note over CH: Progress 50 ms'de bir gönderilir; UI kanalı taşmaz
+```
+
+#### Modül bağımlılıkları
+
+```mermaid
+flowchart LR
+    MAIN["main.rs"] --> APP["app_state"]
+    APP --> SCAN["scanner"]
+    APP --> EXP["export"]
+    APP --> HIS["history"]
+    APP --> SET["settings"]
+    APP --> SCRIPT["scripts"]
+    CLI["bin/nmapi_cli"] --> SCAN
+    CLI --> EXP
+    SCAN --> INP["input"]
+    SCAN --> PORTS["ports"]
+    SCAN --> PROBE["probe"]
+    SCAN --> SYN["synscan"]
+    SCAN --> REV["reverse"]
+    SCAN --> OSF["os_fingerprint"]
+    SCAN --> SCRIPT
+    PROBE --> SRV["services"]
+    SYN --> NPCAP["npcap"]
+    PORTS --> SRV
+    PROBE --> TYPES["types"]
+```
+
+#### Veri modeli
+
+```mermaid
+classDiagram
+    class ScanReport {
+      +String tool
+      +String version
+      +u64 started_unix
+      +u64 duration_ms
+      +String targets
+      +String ports
+      +bool cancelled
+    }
+    class PortResult {
+      +IpAddr host
+      +u16 port
+      +Protocol protocol
+      +PortState state
+      +String reason
+      +Option banner
+      +Option latency_ms
+    }
+    class HostSummary {
+      +IpAddr host
+      +HostStatus status
+      +Option os_guess
+      +usize open_ports
+      +usize probed_ports
+    }
+    class ServiceInfo {
+      +Option name
+      +Option product
+      +Option version
+      +Option extrainfo
+      +Option tunnel
+      +Vec cpe
+      +ServiceSource source
+    }
+    class ScriptFinding {
+      +String script
+      +String output
+    }
+    class ScanEvent {
+      <<enum>>
+      Phase
+      Host
+      Open
+      Progress
+      Warning
+      Finished
+      Failed
+    }
+
+    ScanReport "1" *-- "0..*" PortResult
+    ScanReport "1" *-- "0..*" HostSummary
+    PortResult "1" --> "0..1" ServiceInfo
+    PortResult "1" *-- "0..*" ScriptFinding
+    ScanEvent --> PortResult : Open
+    ScanEvent --> ScanReport : Finished
+```
+
+#### Port durumu nasıl belirlenir
+
+```mermaid
+flowchart LR
+    subgraph TCP["TCP connect"]
+        T1["connect()"] --> T2{"sonuç"}
+        T2 -- "başarılı" --> OPEN["open"]
+        T2 -- "ECONNREFUSED" --> CLOSED["closed"]
+        T2 -- "zaman aşımı" --> FILT["filtered"]
+    end
+    subgraph SYNP["SYN (Npcap)"]
+        S1["SYN gönder"] --> S2{"yanıt"}
+        S2 -- "SYN/ACK" --> OPEN
+        S2 -- "RST" --> CLOSED
+        S2 -- "yanıt yok" --> FILT
+    end
+    subgraph UDPP["UDP sonda"]
+        U1["sonda gönder"] --> U2{"yanıt"}
+        U2 -- "veri" --> OPEN
+        U2 -- "ICMP port unreachable" --> CLOSED
+        U2 -- "yanıt yok" --> OF["open|filtered"]
+    end
+```
+
+#### Port ifadesi dili
+
+```mermaid
+flowchart LR
+    IN["22,80,443<br/>8000-8100<br/>http · top100<br/>T:80 U:53"] --> TOK["virgül / boşluk ile ayır"]
+    TOK --> PFX{"T: · U: öneki?"}
+    PFX -- "var, protokol kapalı" --> ERR["hata"]
+    PFX -- "yok" --> KW{"anahtar kelime mi?"}
+    KW -- "top100 · top1000" --> PLAIN["shortlist'ten port üret"]
+    KW -- "http · https · servis adı" --> SVC["PORT_TABLE'dan çöz"]
+    KW -- "sayı" --> RNG{"aralık mı?"}
+    RNG -- "evet" --> RANGE["u16 aralığını aç"]
+    RNG -- "hayır" --> ONE["tek port"]
+    PLAIN --> MERGE["BTreeSet birleştir"]
+    SVC --> MERGE
+    RANGE --> MERGE
+    ONE --> MERGE
+    MERGE --> PLAN["PortPlan { tcp, udp }"]
+```
+
 ---
 
 ## Testler
-
-```powershell
-cargo test
-```
-
-- Birim testleri: hedef ve port ayrıştırma, protokol önekleri, servis tablosu, ayar gidiş-dönüşü,
-  dışa aktarma biçimleri, doğrulama, iptal raporu, TCP paket sağlaması.
-- `tests/scan_localhost.rs`: gerçek bir TCP dinleyicisini tarar, `open` bulur ve `Finished`
-  olayının yayımlandığını doğrular.
-- `tests/real_e2e.rs`: gerçek TCP + UDP soketleriyle uçtan uca tarama ve dört dışa aktarma biçimi.
-- `tests/scripts_os_e2e.rs`: betik motoru ve OS tahmini uçtan uca.
-
----
-
-## Nmap ile karşılaştırma
-
-| Yetenek | nmapi | Nmap |
-|---|---|---|
-| TCP connect taraması | evet | evet |
-| SYN (yarım açık) taraması | evet (Npcap + yönetici) | evet (Npcap / root) |
-| UDP sonda taraması | evet (12 servis sondası) | evet (kapsamlı) |
-| Servis / sürüm tespiti | evet (port tablosu + banner + TLS) | evet (probe veritabanı) |
-| Ters DNS | evet | evet |
-| OS tahmini | evet (TTL) | evet (parmak izi veritabanı) |
-| Betik motoru | sınırlı, 4 betik | NSE, yüzlerce betik |
-| Canlı sonuç | evet | evet |
-| Nmap'e benzer XML | evet | evet (tam şema) |
-
-nmapi, Windows'ta kurulumu kolay modern bir GUI deneyimi hedefler. Fark bilinçlidir: geniş
-parmak izi veritabanı ve NSE ölçeğinde bir betik motoru kapsam dışıdır.
-
----
-
-## Lisans
-
-[MIT](LICENSE) © 2026 Memati8383
