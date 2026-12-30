@@ -16,20 +16,6 @@ raporlarına aktarır. Aynı motor hem masaüstü arayüzünü hem de `nmapi-cli
 
 ---
 
-## İçindekiler
-
-- [Ekran görüntüleri](#ekran-görüntüleri)
-- [Öne çıkanlar](#öne-çıkanlar)
-- [Kurulum](#kurulum)
-- [Kullanım](#kullanım)
-- [Komut satırı](#komut-satırı)
-- [Dışa aktarma](#dışa-aktarma)
-- [Ayarlar ve geçmiş](#ayarlar-ve-geçmiş)
-- [Mimari](#mimari)
-- [Testler](#testler)
-- [Nmap ile karşılaştırma](#nmap-ile-karşılaştırma)
-- [Lisans](#lisans)
-
 ---
 
 ## Ekran görüntüleri
