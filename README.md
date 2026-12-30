@@ -312,7 +312,7 @@ sequenceDiagram
     UI->>UI: tabloyu doldur · raporu geçmişe yaz
 
     Note over UI,E: İptal: cancel = AtomicBool · yeni prob doğurulmaz, kuyruktakiler abort edilir
-    Note over CH: Progress 50 ms'de bir gönderilir; UI kanalı taşmaz
+    Note over CH: Progress 50 ms'de bir gönderilir · UI kanalı taşmaz
 ```
 
 #### Modül bağımlılıkları
