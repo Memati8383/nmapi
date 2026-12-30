@@ -16,8 +16,6 @@ raporlarına aktarır. Aynı motor hem masaüstü arayüzünü hem de `nmapi-cli
 
 ---
 
----
-
 ## Ekran görüntüleri
 
 <a href="images/atlas-9.png"><img src="images/atlas-9.png" alt="nmapi arayüz atlası — 9 kare" width="900"></a>
