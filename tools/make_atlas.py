@@ -19,7 +19,6 @@ CAPTIONS = [
     ("gui-02-results.png", "Canlı sonuçlar — port tablosu"),
     ("gui-02b-selected.png", "Seçili port — ayrıntı paneli"),
     ("gui-03-hosts.png", "Hostlar sekmesi"),
-    ("gui-04-warnings.png", "Uyarılar sekmesi"),
     ("gui-05-1920x1080.png", "1920×1080 tam ekran"),
     ("gui-06-900px.png", "900 px dar pencere"),
     ("gui-07-1280x800.png", "1280×800 dengeli görünüm"),
@@ -35,12 +34,12 @@ SOFT = (129, 150, 178)
 ACCENT = (61, 139, 255)
 BLUE2 = (95, 211, 255)
 
-MARGIN = 48
-GAP = 32
-COLS = 2
-TILE_W = 720
-TILE_H = 450
-LABEL_H = 60
+MARGIN = 46
+GAP = 30
+COLS = 3
+TILE_W = 560
+TILE_H = 350
+LABEL_H = 56
 ROWS = (len(CAPTIONS) + COLS - 1) // COLS
 
 W = MARGIN * 2 + COLS * TILE_W + (COLS - 1) * GAP
