@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "images" / "screenshots"
-OUT = ROOT / "images" / "atlas.png"
+OUT = ROOT / "images" / "atlas-9.png"
 
 CAPTIONS = [
     ("gui-01-welcome.png", "Karşılama — hızlı başlangıç kartları"),
