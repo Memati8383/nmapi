@@ -34,30 +34,22 @@ raporlarına aktarır. Aynı motor hem masaüstü arayüzünü hem de `nmapi-cli
 
 ## Ekran görüntüleri
 
-<table>
-  <tr>
-    <td align="center" colspan="2">
-      <a href="images/mapi-main.png"><img src="images/mapi-main.png" alt="nmapi ana ekranı" width="860"></a>
-      <br><sub><i>Ana ekran — hedefler, seçenekler ve canlı sonuçlar</i></sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <a href="images/mapi-palette.png"><img src="images/mapi-palette.png" alt="Komut paleti" width="420"></a>
-      <br><sub><i>Komut paleti — <code>Ctrl+K</code></i></sub>
-    </td>
-    <td align="center">
-      <a href="images/mapi-shortcuts.png"><img src="images/mapi-shortcuts.png" alt="Kısayollar" width="420"></a>
-      <br><sub><i>Kısayollar — <code>F1</code></i></sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" colspan="2">
-      <a href="images/mapi-menu.png"><img src="images/mapi-menu.png" alt="Menü" width="420"></a>
-      <br><sub><i>Dosya menüsü — dışa aktar ve temizle</i></sub>
-    </td>
-  </tr>
-</table>
+<a href="images/atlas.png"><img src="images/atlas.png" alt="nmapi arayüz atlası — 10 kare" width="900"></a>
+
+<sub><i>Arayüz atlası — büyütmek için tıklayın. Her kare tek tek de açılabilir.</i></sub>
+
+| # | Kare | Ne gösteriyor |
+|---|---|---|
+| 01 | [Karşılama](images/screenshots/gui-01-welcome.png) | Hızlı başlangıç kartları ve son taramalar |
+| 02 | [Canlı sonuçlar](images/screenshots/gui-02-results.png) | Port tablosu: açık · kapalı · filtreli, ilerleme ve port haritası |
+| 03 | [Seçili port](images/screenshots/gui-02b-selected.png) | Seçili satırın ayrıntı paneli: servis, banner, TLS |
+| 04 | [Hostlar](images/screenshots/gui-03-hosts.png) | Keşfedilen makineler ve durumları |
+| 05 | [Uyarılar](images/screenshots/gui-04-warnings.png) | Tarama sırasında üretilen uyarılar |
+| 06 | [1920×1080](images/screenshots/gui-05-1920x1080.png) | Tam ekran yerleşim |
+| 07 | [900 px](images/screenshots/gui-06-900px.png) | Dar pencerede yerleşim |
+| 08 | [1280×800](images/screenshots/gui-07-1280x800.png) | Dengeli görünüm |
+| 09 | [English](images/screenshots/gui-08-english.png) | İngilizce arayüz |
+| 10 | [Hata durumu](images/screenshots/gui-09-error.png) | Geçersiz hedef için hata mesajı |
 
 ---
 
