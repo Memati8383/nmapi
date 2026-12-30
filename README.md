@@ -6,6 +6,11 @@
 bilgisiyle zenginleştirir, sonuçları canlı gösterir ve Nmap'e benzeyen JSON, XML, CSV veya metin
 raporlarına aktarır. Aynı motor hem masaüstü arayüzünü hem de `nmapi-cli` uçbirim istemcisini besler.
 
+<p align="center">
+  <a href="images/nmapi-tanitim.gif"><img src="images/nmapi-tanitim.gif" alt="nmapi tanıtım videosu" width="860"></a>
+  <br><sub><i>nmapi tanıtım videosu</i></sub>
+</p>
+
 > **Yetkili kullanım:** Yalnızca sahibi olduğunuz veya yazılı izin aldığınız sistemleri tarayın.
 > İzinsiz port taraması birçok ülkede suçtur.
 
@@ -47,13 +52,9 @@ raporlarına aktarır. Aynı motor hem masaüstü arayüzünü hem de `nmapi-cli
     </td>
   </tr>
   <tr>
-    <td align="center">
+    <td align="center" colspan="2">
       <a href="images/mapi-menu.png"><img src="images/mapi-menu.png" alt="Menü" width="420"></a>
       <br><sub><i>Dosya menüsü — dışa aktar ve temizle</i></sub>
-    </td>
-    <td align="center">
-      <a href="images/nmapi-tanitim.gif"><img src="images/nmapi-tanitim.gif" alt="nmapi tanıtım videosu" width="420"></a>
-      <br><sub><i>Tanıtım videosu</i></sub>
     </td>
   </tr>
 </table>
