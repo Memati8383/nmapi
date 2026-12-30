@@ -6,10 +6,6 @@
 bilgisiyle zenginleştirir, sonuçları canlı gösterir ve Nmap'e benzeyen JSON, XML, CSV veya metin
 raporlarına aktarır. Aynı motor hem masaüstü arayüzünü hem de `nmapi-cli` uçbirim istemcisini besler.
 
-![nmapi ana ekranı](images/mapi-main.png)
-
-![nmapi tanıtım videosu](images/nmapi-tanitim.gif)
-
 > **Yetkili kullanım:** Yalnızca sahibi olduğunuz veya yazılı izin aldığınız sistemleri tarayın.
 > İzinsiz port taraması birçok ülkede suçtur.
 
@@ -17,6 +13,7 @@ raporlarına aktarır. Aynı motor hem masaüstü arayüzünü hem de `nmapi-cli
 
 ## İçindekiler
 
+- [Ekran görüntüleri](#ekran-görüntüleri)
 - [Öne çıkanlar](#öne-çıkanlar)
 - [Kurulum](#kurulum)
 - [Kullanım](#kullanım)
@@ -27,6 +24,20 @@ raporlarına aktarır. Aynı motor hem masaüstü arayüzünü hem de `nmapi-cli
 - [Testler](#testler)
 - [Nmap ile karşılaştırma](#nmap-ile-karşılaştırma)
 - [Lisans](#lisans)
+
+---
+
+## Ekran görüntüleri
+
+![nmapi ana ekranı](images/mapi-main.png)
+
+| Komut paleti | Kısayollar |
+|---|---|
+| ![Komut paleti](images/mapi-palette.png) | ![Kısayollar](images/mapi-shortcuts.png) |
+
+| Menü | Tanıtım videosu |
+|---|---|
+| ![Menü](images/mapi-menu.png) | ![nmapi tanıtım videosu](images/nmapi-tanitim.gif) |
 
 ---
 
@@ -117,9 +128,6 @@ Sürüm çıktıları [Releases](https://github.com/Memati8383/nmapi/releases) s
 | `Esc` | Açık pencereyi / ayrıntı panelini kapat |
 
 Sonuç satırına sağ tık: `host:port` kopyala, adresi kopyala, portu aramaya yaz.
-
-![Komut paleti](images/mapi-palette.png)
-![Kısayollar](images/mapi-shortcuts.png)
 
 ### Port profilleri
 
