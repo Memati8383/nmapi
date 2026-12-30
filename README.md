@@ -29,15 +29,34 @@ raporlarına aktarır. Aynı motor hem masaüstü arayüzünü hem de `nmapi-cli
 
 ## Ekran görüntüleri
 
-![nmapi ana ekranı](images/mapi-main.png)
-
-| Komut paleti | Kısayollar |
-|---|---|
-| ![Komut paleti](images/mapi-palette.png) | ![Kısayollar](images/mapi-shortcuts.png) |
-
-| Menü | Tanıtım videosu |
-|---|---|
-| ![Menü](images/mapi-menu.png) | ![nmapi tanıtım videosu](images/nmapi-tanitim.gif) |
+<table>
+  <tr>
+    <td align="center" colspan="2">
+      <a href="images/mapi-main.png"><img src="images/mapi-main.png" alt="nmapi ana ekranı" width="860"></a>
+      <br><sub><i>Ana ekran — hedefler, seçenekler ve canlı sonuçlar</i></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="images/mapi-palette.png"><img src="images/mapi-palette.png" alt="Komut paleti" width="420"></a>
+      <br><sub><i>Komut paleti — <code>Ctrl+K</code></i></sub>
+    </td>
+    <td align="center">
+      <a href="images/mapi-shortcuts.png"><img src="images/mapi-shortcuts.png" alt="Kısayollar" width="420"></a>
+      <br><sub><i>Kısayollar — <code>F1</code></i></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="images/mapi-menu.png"><img src="images/mapi-menu.png" alt="Menü" width="420"></a>
+      <br><sub><i>Dosya menüsü — dışa aktar ve temizle</i></sub>
+    </td>
+    <td align="center">
+      <a href="images/nmapi-tanitim.gif"><img src="images/nmapi-tanitim.gif" alt="nmapi tanıtım videosu" width="420"></a>
+      <br><sub><i>Tanıtım videosu</i></sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
