@@ -8,6 +8,8 @@ raporlarına aktarır. Aynı motor hem masaüstü arayüzünü hem de `nmapi-cli
 
 ![nmapi ana ekranı](images/mapi-main.png)
 
+![nmapi tanıtım videosu](images/nmapi-tanitim.gif)
+
 > **Yetkili kullanım:** Yalnızca sahibi olduğunuz veya yazılı izin aldığınız sistemleri tarayın.
 > İzinsiz port taraması birçok ülkede suçtur.
 
