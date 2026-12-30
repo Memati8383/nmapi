@@ -446,5 +446,42 @@ flowchart LR
 ```
 
 ---
+---
 
 ## Testler
+
+```powershell
+cargo test
+```
+
+- Birim testleri: hedef ve port ayrıştırma, protokol önekleri, servis tablosu, ayar gidiş-dönüşü,
+  dışa aktarma biçimleri, doğrulama, iptal raporu, TCP paket sağlaması.
+- `tests/scan_localhost.rs`: gerçek bir TCP dinleyicisini tarar, `open` bulur ve `Finished`
+  olayının yayımlandığını doğrular.
+- `tests/real_e2e.rs`: gerçek TCP + UDP soketleriyle uçtan uca tarama ve dört dışa aktarma biçimi.
+- `tests/scripts_os_e2e.rs`: betik motoru ve OS tahmini uçtan uca.
+
+---
+
+## Nmap ile karşılaştırma
+
+| Yetenek | nmapi | Nmap |
+|---|---|---|
+| TCP connect taraması | evet | evet |
+| SYN (yarım açık) taraması | evet (Npcap + yönetici) | evet (Npcap / root) |
+| UDP sonda taraması | evet (12 servis sondası) | evet (kapsamlı) |
+| Servis / sürüm tespiti | evet (port tablosu + banner + TLS) | evet (probe veritabanı) |
+| Ters DNS | evet | evet |
+| OS tahmini | evet (TTL) | evet (parmak izi veritabanı) |
+| Betik motoru | sınırlı, 4 betik | NSE, yüzlerce betik |
+| Canlı sonuç | evet | evet |
+| Nmap'e benzer XML | evet | evet (tam şema) |
+
+nmapi, Windows'ta kurulumu kolay modern bir GUI deneyimi hedefler. Fark bilinçlidir: geniş
+parmak izi veritabanı ve NSE ölçeğinde bir betik motoru kapsam dışıdır.
+
+---
+
+## Lisans
+
+[MIT](LICENSE) © 2026 Memati8383
