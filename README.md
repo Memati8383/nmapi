@@ -39,16 +39,16 @@ raporlarına aktarır. Aynı motor hem masaüstü arayüzünü hem de `nmapi-cli
 <sub><i>Arayüz atlası — büyütmek için tıklayın. Her kare tek tek de açılabilir.</i></sub>
 
 | # | Kare | Ne gösteriyor |
-|---|---|---|
-| 01 | [Karşılama](images/screenshots/gui-01-welcome.png) | Hızlı başlangıç kartları ve son taramalar |
-| 02 | [Canlı sonuçlar](images/screenshots/gui-02-results.png) | Port tablosu: açık · kapalı · filtreli, ilerleme ve port haritası |
-| 03 | [Seçili port](images/screenshots/gui-02b-selected.png) | Seçili satırın ayrıntı paneli: servis, banner, TLS |
-| 04 | [Hostlar](images/screenshots/gui-03-hosts.png) | Keşfedilen makineler ve durumları |
-| 05 | [1920×1080](images/screenshots/gui-05-1920x1080.png) | Tam ekran yerleşim |
-| 06 | [900 px](images/screenshots/gui-06-900px.png) | Dar pencerede yerleşim |
-| 07 | [1280×800](images/screenshots/gui-07-1280x800.png) | Dengeli görünüm |
-| 08 | [English](images/screenshots/gui-08-english.png) | İngilizce arayüz |
-| 09 | [Hata durumu](images/screenshots/gui-09-error.png) | Geçersiz hedef için hata mesajı |
+|:--:|---|---|
+| [01](images/atlas.png) | [Karşılama](images/screenshots/gui-01-welcome.png) | Hızlı başlangıç kartları ve son taramalar |
+| [02](images/atlas.png) | [Canlı sonuçlar](images/screenshots/gui-02-results.png) | Port tablosu: açık · kapalı · filtreli, ilerleme ve port haritası |
+| [03](images/atlas.png) | [Seçili port](images/screenshots/gui-02b-selected.png) | Seçili satırın ayrıntı paneli: servis, banner, TLS |
+| [04](images/atlas.png) | [Hostlar](images/screenshots/gui-03-hosts.png) | Keşfedilen makineler ve durumları |
+| [05](images/atlas.png) | [1920×1080](images/screenshots/gui-05-1920x1080.png) | Tam ekran yerleşim |
+| [06](images/atlas.png) | [900 px](images/screenshots/gui-06-900px.png) | Dar pencerede yerleşim |
+| [07](images/atlas.png) | [1280×800](images/screenshots/gui-07-1280x800.png) | Dengeli görünüm |
+| [08](images/atlas.png) | [English](images/screenshots/gui-08-english.png) | İngilizce arayüz |
+| [09](images/atlas.png) | [Hata durumu](images/screenshots/gui-09-error.png) | Geçersiz hedef için hata mesajı |
 
 ---
 
