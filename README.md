@@ -36,7 +36,7 @@ raporlarına aktarır. Aynı motor hem masaüstü arayüzünü hem de `nmapi-cli
 
 <a href="images/atlas.png"><img src="images/atlas.png" alt="nmapi arayüz atlası — 10 kare" width="900"></a>
 
-<sub><i>Arayüz atlası — büyütmek için tıklayın. Her kare tek tek de açılabilir.</i></sub>
+<sub><i>Arayüz atlası — büyütmek için tıklayın. Her kare tek tek de açılabilir. <a href="docs/atlas.html">Atlas sayfası (HTML)</a>.</i></sub>
 
 | # | Kare | Ne gösteriyor |
 |---|---|---|
