@@ -11,6 +11,7 @@ raporlarına aktarır. Aynı motor hem masaüstü arayüzünü hem de `nmapi-cli
   <br><sub><i>nmapi tanıtım videosu</i></sub>
 </p>
 
+> [!CAUTION]
 > **Yetkili kullanım:** Yalnızca sahibi olduğunuz veya yazılı izin aldığınız sistemleri tarayın.
 > İzinsiz port taraması birçok ülkede suçtur.
 
@@ -84,8 +85,13 @@ cargo build --release
 Kaynak ağacından doğrudan çalıştırmak için `cargo run --release` yeterlidir. Release derlemesi
 `windows_subsystem = "windows"` ile başlatılır, konsol penceresi açılmaz.
 
-Sürüm çıktıları [Releases](https://github.com/Memati8383/nmapi/releases) sayfasında hazır
-`nmapi.exe` ve `nmapi-cli.exe` olarak bulunur.
+> [!IMPORTANT]
+> SYN (yarım açık) taraması **Npcap** ve **yönetici yetkisi** ister. Npcap kurulu değilse nmapi
+> bunu sessizce atlamaz, nedenini ekranda söyler; TCP/UDP taramaları Npcap olmadan da çalışır.
+
+> [!TIP]
+> Derlemek istemiyorsan: [Releases](https://github.com/Memati8383/nmapi/releases) sayfasında hazır
+> `nmapi.exe` ve `nmapi-cli.exe` çıktıları var — indirip çift tıkla, kurulum gerekmez.
 
 ---
 
@@ -110,6 +116,10 @@ Sürüm çıktıları [Releases](https://github.com/Memati8383/nmapi/releases) s
 
 Sonuç satırına sağ tık: `host:port` kopyala, adresi kopyala, portu aramaya yaz.
 
+> [!TIP]
+> `F5` taramayı başlatır/durdurur, `Ctrl+K` komut paletini açar. Uzun taramada sol paneli
+> `Ctrl+B` ile kapatıp tabloya tüm genişliği bırakabilirsin.
+
 ### Port profilleri
 
 | Profil | İçerik |
@@ -129,7 +139,15 @@ Sonuç satırına sağ tık: `host:port` kopyala, adresi kopyala, portu aramaya 
 | Dengeli | 800 ms | 200 |
 | Agresif | 300 ms | 1000 |
 
+> [!WARNING]
+> "Agresif" profil 1000 eşzamanlı iş açar. Yavaş bağlantılarda veya yoğun hedeflerde zaman aşımı
+> dolayısıyla açık port `filtered` görünebilir — kritik taramada "Dengeli"ye dön.
+
 ### Doğruluk notları
+
+> [!NOTE]
+> Tarama sonuçları bir kanıt değil, bir *göstergedir*. `open|filtered` bir portun kapalı mı,
+> gizli mi olduğunu tek başına söylemez.
 
 - TCP connect taraması hedefte tam bağlantı açar; hedef sistemde bağlantı kaydı bırakır.
 - UDP taramasında yanıt gelmemesi portun kapalı olduğunu kanıtlamaz — sonuç `filtered` /
@@ -166,6 +184,10 @@ nmapi-cli -t 10.0.0.0/24 -p 22,80,443 --syn --os --format csv -o -
 
 Çıkış kodları: `0` tarama tamamlandı, `1` hatalı argüman, `2` tarama başarısız.
 
+> [!IMPORTANT]
+> `--syn` yönetici yetkisi ve Npcap ister. Betiklerde çıkış kodunu kontrol et: `2` bir tarama
+> hatasıdır, `0` değil.
+
 ---
 
 ## Dışa aktarma
@@ -179,6 +201,10 @@ nmapi-cli -t 10.0.0.0/24 -p 22,80,443 --syn --os --format csv -o -
 
 Kaydetme penceresi Win32 ortak diyalogu ile yereldir; ek çalışma zamanı bağımlılığı yoktur.
 
+> [!NOTE]
+> CSV hücreleri Excel'de formül olarak yorumlanmasın diye kaçışlanır. JSON ve XML'in şeması
+> Nmap'e yakındır; `jq` ile doğrudan işleyebilirsin.
+
 ---
 
 ## Ayarlar ve geçmiş
@@ -190,6 +216,10 @@ Kaydetme penceresi Win32 ortak diyalogu ile yereldir; ek çalışma zamanı bağ
 
 Ayarlar sürüm alanıyla yazılır. Dosya bozuksa `.corrupt` uzantısıyla saklanır ve varsayılanlara
 dönülür. Yazma işlemi geçici dosya + yeniden adlandırma ile atomiktir.
+
+> [!WARNING]
+> `%APPDATA%` + `\nmapi\scans\` son 30 raporu tutar; daha eski taramalar otomatik silinir. Kalıcı
+> saklamak istediğin raporu "Dışa aktar" ile ayrı bir dosyaya yaz.
 
 ---
 
